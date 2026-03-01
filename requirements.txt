@@ -1,0 +1,15 @@
+numpy
+matplotlib
+scikit-learn
+pytest
+nbformat
+jupyter
+notebook
+ipywidgets
+torch
+torchvision
+diffusers
+transformers
+accelerate
+Pillow
+requests

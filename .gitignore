@@ -1,0 +1,8 @@
+# Instructor local files
+lab_completed.ipynb
+autograding.yaml
+generate_notebooks.py
+.idea
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
