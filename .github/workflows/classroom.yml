@@ -1,0 +1,65 @@
+name: Autograding Tests
+on: [push, workflow_dispatch, repository_dispatch]
+permissions:
+  checks: write
+  actions: read
+  contents: read
+
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+    - run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Task 1 - Count SD Parameters
+      id: task1
+      uses: education/autograding-command-grader@v1
+      with:
+        test-name: "Task 1: Count SD Parameters"
+        command: "pytest tests/test.py::test_count_sd_parameters"
+        timeout: 3
+        max-score: 1
+
+    - name: Task 2 - Run Denoising Loop
+      id: task2
+      uses: education/autograding-command-grader@v1
+      with:
+        test-name: "Task 2: Run Denoising Loop"
+        command: "pytest tests/test.py::test_run_denoising_loop"
+        timeout: 3
+        max-score: 2
+
+    - name: Task 3 - Interpolate Embeddings
+      id: task3
+      uses: education/autograding-command-grader@v1
+      with:
+        test-name: "Task 3: Interpolate Embeddings"
+        command: "pytest tests/test.py::test_interpolate_embeddings"
+        timeout: 2
+        max-score: 2
+
+    - name: Task 4 - Edit Image
+      id: task4
+      uses: education/autograding-command-grader@v1
+      with:
+        test-name: "Task 4: Edit Image"
+        command: "pytest tests/test.py::test_edit_image"
+        timeout: 2
+        max-score: 1
+
+    - name: Autograding Reporter
+      uses: education/autograding-grading-reporter@v1
+      env:
+        TASK1_RESULTS: "${{steps.task1.outputs.result}}"
+        TASK2_RESULTS: "${{steps.task2.outputs.result}}"
+        TASK3_RESULTS: "${{steps.task3.outputs.result}}"
+        TASK4_RESULTS: "${{steps.task4.outputs.result}}"
+      with:
+        runners: task1,task2,task3,task4
